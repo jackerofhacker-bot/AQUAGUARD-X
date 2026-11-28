@@ -6,7 +6,7 @@ Incident Logs, and Hydraulic Engineering Best Practices.
 
 import re
 from datetime import datetime
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from backend.database import get_connection
 from backend.analytics import get_kpi_summary, get_zone_status_table
 import config

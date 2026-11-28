@@ -2,6 +2,10 @@
   "version": 2,
   "rewrites": [
     {
+      "source": "/api",
+      "destination": "/api.py"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api.py"
     }

@@ -1,0 +1,14 @@
+AquaGuard_X/
+│
+├── app.py
+├── requirements.txt
+├── config.py
+│
+├── pages/
+├── backend/
+├── ai/
+├── sensors/
+├── utils/
+└── data/
+
+python -m streamlit run app.py

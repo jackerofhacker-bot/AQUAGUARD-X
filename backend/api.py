@@ -94,6 +94,8 @@ class SettingsUpdateRequest(BaseModel):
 # -----------------------------------------------------------------------------
 # 1. Health & Meta
 # -----------------------------------------------------------------------------
+@router.get("")
+@router.get("/")
 @router.get("/health")
 def get_health():
     """System health check and version metadata."""
@@ -599,6 +601,5 @@ def update_settings(req: SettingsUpdateRequest):
     return {"success": True, "message": "Settings updated successfully."}
 
 
-# Mount router both at /api and at root for full path compatibility
+# Mount router strictly under /api so backend never intercepts frontend routes (/, /dashboard, etc.)
 app.include_router(router, prefix="/api")
-app.include_router(router)

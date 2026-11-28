@@ -1,13 +1,14 @@
 {
   "version": 2,
+  "framework": "nextjs",
   "rewrites": [
     {
       "source": "/api",
-      "destination": "/api.py"
+      "destination": "/api/index.py"
     },
     {
       "source": "/api/(.*)",
-      "destination": "/api.py"
+      "destination": "/api/index.py"
     }
   ]
 }

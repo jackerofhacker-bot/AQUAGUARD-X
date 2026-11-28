@@ -4,15 +4,16 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Rewrite /api/* calls to local FastAPI in development
   rewrites: async () => {
-    return [
-      {
-        source: "/api/:path*",
-        destination:
-          process.env.NODE_ENV === "development"
-            ? "http://127.0.0.1:8000/api/:path*"
-            : "/api/:path*",
-      },
-    ];
+    if (process.env.NODE_ENV === "development") {
+      return [
+        {
+          source: "/api/:path*",
+          destination: "http://127.0.0.1:8000/api/:path*",
+        },
+      ];
+    }
+    // In production, vercel.json edge rewrites route /api/* directly to the Python serverless function
+    return [];
   },
 };
 
